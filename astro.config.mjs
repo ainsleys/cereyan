@@ -1,10 +1,17 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import vercel from '@astrojs/vercel';
+import { readdirSync } from 'node:fs';
+
+// /illetler is password-protected: its files sit in private/illetler (never in
+// public/) and are bundled with the server function that checks the password.
+const illetlerFiles = readdirSync('./private/illetler', { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile() && !entry.name.startsWith('.'))
+  .map(entry => `${entry.parentPath}/${entry.name}`);
 
 export default defineConfig({
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({ includeFiles: illetlerFiles }),
   trailingSlash: 'ignore',
   integrations: [tailwind()],
   i18n: {
