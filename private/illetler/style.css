@@ -1,0 +1,87 @@
+:root{--paper:#f1eee7;--ink:#292824;--line:#d1ccc1;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',Arial,sans-serif;--serif:'Newsreader',Georgia,serif;--page:1040px;--text:680px;--header-height:54px;--media-height:min(380px,max(1px,calc(100svh - var(--header-height) - 24px)))}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:10;background:rgba(241,238,231,.96);backdrop-filter:blur(12px);height:var(--header-height);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - var(--page))/2));font:11px var(--mono);border-bottom:1px solid var(--line);gap:24px}.brand{letter-spacing:.14em;flex-shrink:0}nav{display:flex;gap:clamp(14px,3vw,34px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav a{opacity:.6}nav a.active,nav a:hover{opacity:1}a:focus-visible{outline:2px solid #8c6152;outline-offset:4px}.progress{position:absolute;bottom:0;left:0;height:1px;background:#786452;width:0}main{width:min(var(--page),calc(100% - 48px));margin:24px auto 0}.hero{position:relative}.intro,.chapter{max-width:var(--text);margin:auto;padding:68px 0;border-bottom:1px solid var(--line)}.intro-copy{font:20px/1.5 var(--serif)}.intro-copy p,.copy p{margin:0 0 .9em}.intro-copy p:last-child,.copy p:last-child{margin-bottom:0}.chapter-label{text-align:center;margin-bottom:30px}.chapter-label h2{font:400 28px/1.15 var(--sans);letter-spacing:-.035em;margin:0}.copy{font:18px/1.55 var(--serif)}.asterism{border:0;border-top:1px solid var(--line);width:42px;margin:28px auto}.sequence{margin:42px auto 0}.wide-art{margin:42px 0 0}.names{display:grid;gap:7px;text-align:center;font:17px/1.5 var(--sans)}footer{width:min(var(--page),calc(100% - 48px));margin:auto;display:flex;justify-content:space-between;padding:28px 0;color:#777166;font:10px var(--mono)}@media(max-width:700px){header{padding:0 16px;gap:16px;font-size:10px}nav{gap:15px}main,footer{width:calc(100% - 32px)}main{margin-top:16px}.intro,.chapter{padding:42px 4px}.intro-copy{font-size:19px}.copy{font-size:17px}.chapter-label h2{font-size:25px}.sequence{margin-top:24px}.wide-art{margin-top:24px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-title {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: lighten;
+}
+
+.hero-frame > img,
+.hero-spill,
+.wide-art img,
+.pin video {
+  display: block;
+  width: 100%;
+  height: var(--media-height);
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-spill {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro {
+  margin-top: 1.5rem;
+}
+
+.research-highlight {
+  --marker-color: #ebdca5bd;
+  color: inherit;
+  background: linear-gradient(178deg, transparent 20%, var(--marker-color) 24%, var(--marker-color) 86%, transparent 93%)
+    left center / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.research-highlight[data-marker="purple"] {
+  --marker-color: #b684d2a8;
+}
+
+.research-highlight[data-marker="dark-purple"] {
+  --marker-color: #64368e78;
+}
+
+.research-highlight[data-marker="dark-red"] {
+  --marker-color: #b519367d;
+}
+
+.research-highlight[data-marker="light-pink"] {
+  --marker-color: #efafc6a8;
+}
+
+.pin {
+  background: var(--poster, none) center / cover no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title,
+  .hero-spill {
+    transform: translateY(var(--title-offset, 0px));
+  }
+
+  .hero-spill {
+    display: block;
+    clip-path: inset(calc(100% - var(--title-offset, 0px)) 0 0);
+  }
+
+  .scroll-scrub .sequence::after {
+    content: "";
+    display: block;
+    height: clamp(420px, 80svh, 800px);
+  }
+
+  .scroll-scrub .pin {
+    position: sticky;
+    top: calc((100svh + var(--header-height) - var(--media-height)) / 2);
+  }
+}
