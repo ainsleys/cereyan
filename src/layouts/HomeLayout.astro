@@ -16,8 +16,8 @@ interface Props {
 const { lang, altPath } = Astro.props;
 const description =
   lang === 'tr'
-    ? 'Sinema kültürü üzerine bağımsız bir oluşum: yapım, restorasyon, etkinlik, danışmanlık. İstanbul film takvimi.'
-    : 'An independent organization for film culture: production, restoration, events, consulting. The Istanbul film calendar.';
+    ? 'Sinema kültürü üzerine bağımsız bir oluşum: yapım, restorasyon, danışmanlık. İstanbul film takvimi.'
+    : 'An independent organization for film culture: production, restoration, consulting. The Istanbul film calendar.';
 const canonicalURL = new URL(Astro.url.pathname, 'https://cereyan.xyz');
 ---
 
