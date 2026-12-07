@@ -10,10 +10,18 @@
     video: section.querySelector('video'),
   }));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // The film eases toward the scroll position instead of jumping to it, so a
+  // wheel notch or a fast flick plays through the frames in between.
+  const easeMs = 110;
+  const frameTime = 1 / 25;
   let queued = false;
+  let lastTime = performance.now();
 
-  function update() {
+  function update(now = performance.now()) {
     queued = false;
+    // After a pause the first step counts as one ordinary frame.
+    const elapsed = now - lastTime > 100 ? 16 : now - lastTime;
+    lastTime = now;
     const pageTravel = document.documentElement.scrollHeight - innerHeight;
     pageProgress.style.width = (pageTravel > 0 ? scrollY / pageTravel * 100 : 0) + '%';
 
@@ -44,8 +52,9 @@
       hero.style.setProperty('--title-offset', `${titleOffset}px`);
     }
 
-    for (const { section, pin, video } of sequences) {
-      if (video.seeking || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !Number.isFinite(video.duration)) continue;
+    for (const sequence of sequences) {
+      const { section, pin, video } = sequence;
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !Number.isFinite(video.duration)) continue;
       const frame = section.getBoundingClientRect();
       const travel = frame.height - pin.getBoundingClientRect().height;
       if (travel <= 0) continue;
@@ -53,7 +62,14 @@
       const pinTop = parseFloat(getComputedStyle(pin).top);
       const progress = Math.max(0, Math.min(1, (pinTop - frame.top) / travel));
       const target = progress * Math.max(0, video.duration - .04);
-      if (Math.abs(video.currentTime - target) > .025) video.currentTime = target;
+      if (sequence.shown === undefined) sequence.shown = target;
+      sequence.shown += (target - sequence.shown) * (1 - Math.exp(-elapsed / easeMs));
+      if (Math.abs(target - sequence.shown) < frameTime / 4) sequence.shown = target;
+      else schedule();
+      // One seek at a time: the next frame is asked for once this one is shown.
+      if (!video.seeking && Math.abs(video.currentTime - sequence.shown) > frameTime / 2) {
+        video.currentTime = sequence.shown;
+      }
     }
   }
 

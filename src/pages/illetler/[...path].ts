@@ -15,9 +15,9 @@ export const prerender = false;
 
 const COOKIE = 'illetler_auth';
 const COOKIE_DAYS = 30;
-// Ranged replies are capped so a single reply stays well under the platform's
-// buffered-response limit; browsers ask again for the rest.
-const MAX_RANGE_BYTES = 3 * 1024 * 1024;
+// Ranged replies are streamed; the cap only bounds a single reply, and is set
+// above the size of the scroll film so it arrives in one request.
+const MAX_RANGE_BYTES = 16 * 1024 * 1024;
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
